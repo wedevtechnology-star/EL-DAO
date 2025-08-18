@@ -117,7 +117,7 @@
         .main-content {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-around;
+            justify-content: flex-start;
             align-items: flex-start;
             padding: 100px 40px;
             gap: 30px;
@@ -127,7 +127,7 @@
 
         .main-content section {
             flex: 1;
-            text-align: center;
+            text-align: left; 
             min-width: 300px;
         }
         
@@ -148,38 +148,42 @@
             display: inline-block;
         }
         
-        /* === NEW Carousel Animation Styles === */
+        /* === Carousel Animation Styles === */
         @keyframes scroll {
             0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); } /* Move left by half the total width */
+            100% { transform: translateX(-50%); }
         }
 
         .logo-carousel, .avatar-carousel {
-            overflow: hidden; /* Hide the logos that scroll out of view */
+            overflow: hidden; 
             padding: 20px 0;
             position: relative;
             width: 100%;
         }
 
         .logo-carousel .carousel-track {
-            display: flex; /* Line up the logos in a row */
-            gap: 40px; /* Space between logos */
-            width: calc((150px + 40px) * 6); /* (logo max-width + gap) * number of logos */
-            animation: scroll 25s linear infinite; /* Apply the animation */
+            display: flex; 
+            gap: 40px;
+            width: calc((80px + 40px) * 6); 
+            animation: scroll 20s linear infinite;
         }
 
         .avatar-carousel .carousel-track {
             display: flex;
             gap: 40px;
-            width: calc(120px * 6); /* (avatar width + gap) * number of avatars */
+            width: calc(120px * 6);
             animation: scroll 18s linear infinite;
         }
 
         .carousel-logo {
-            max-width: 150px;
             height: 80px;
+            width: 80px;
+            border-radius: 50%;
             object-fit: contain;
-            transition: transform 0.3s ease; /* Transition for the hover scale */
+            background-color: #f0f0f0;
+            padding: 10px;
+            box-sizing: border-box;
+            transition: transform 0.3s ease;
         }
 
         .carousel-avatar {
@@ -193,7 +197,7 @@
         /* Optional: Add hover effects */
         .logo-carousel:hover .carousel-track,
         .avatar-carousel:hover .carousel-track {
-            animation-play-state: paused; /* Pause animation on hover */
+            animation-play-state: paused;
         }
 
         .carousel-logo:hover {
@@ -204,7 +208,7 @@
         .social-icons {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
+            justify-content: flex-start; /* UPDATED: Aligns icons to the left */
             gap: 15px;
         }
         .social-icons a {
@@ -215,14 +219,14 @@
             height: 60px;
             border-radius: 50%;
             background-color: #f0f0f0;
-            color: #1B4332; /* Dark Green Icon */
+            color: #1B4332;
             font-size: 2rem;
             text-decoration: none;
             transition: all 0.3s ease;
         }
         .social-icons a:hover {
             color: #1B4332;
-            background-color: #FFD700; /* Happy Gold Background on hover */
+            background-color: #FFD700;
             transform: translateY(-5px) scale(1.1);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
         }
@@ -232,8 +236,8 @@
             position: fixed;
             bottom: 30px;
             right: 30px;
-            background-color: #1B4332; /* Dark Green */
-            color: #FFFFFF; /* White Text */
+            background-color: #1B4332;
+            color: #FFFFFF;
             padding: 15px 25px;
             border-radius: 50px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
@@ -262,65 +266,90 @@
         @media (max-width: 768px) {
             /* --- Hero Section --- */
             .hero-section {
-                flex-direction: column; /* Stack left/right sections vertically */
+                flex-direction: column;
                 min-height: auto;
             }
 
             .hero-left, .hero-right {
-                width: 100%; /* Make each section full width */
+                width: 100%;
             }
 
             .hero-left {
-                padding: 60px 20px 40px 20px;
+                padding: 50px 20px 30px 20px;
                 text-align: center;
-                order: 1; /* Ensure text appears first */
+                order: 1;
             }
             
             .hero-right {
-                min-height: 300px; /* Give the canvas a fixed height */
-                order: 2; /* Canvas appears after text */
+                min-height: 250px;
+                order: 2;
             }
 
+            /* --- Mobile Size Adjustments --- */
             .hero-left h1 {
-                font-size: 2.2rem; /* Reduce heading font size */
+                font-size: 2.0rem;
             }
 
             .hero-left h2 {
-                font-size: 1.1rem; /* Reduce subheading font size */
+                font-size: 1.0rem;
+            }
+            
+            .hero-left p {
+                font-size: 0.9rem;
             }
 
             .scroll-down {
-                display: none; /* Hide scroll arrow on mobile as the page is shorter */
+                display: none;
             }
 
             /* --- Main Content --- */
             .main-content {
-                padding: 60px 20px;
-                flex-direction: column; /* Stack all sections vertically */
+                padding: 50px 20px;
+                flex-direction: column;
                 align-items: center;
-                gap: 50px;
+                gap: 40px;
             }
 
             .main-content section {
                 min-width: 90%;
+                text-align: left;
             }
 
             .main-content h3 {
-                font-size: 1.8rem;
+                font-size: 1.6rem;
+                margin-bottom: 25px;
             }
             
+            /* --- Carousel Size Adjustments --- */
+            .carousel-logo, .carousel-avatar {
+                width: 60px;
+                height: 60px;
+            }
+
+            .logo-carousel .carousel-track, .avatar-carousel .carousel-track {
+                gap: 25px;
+            }
+
+            .logo-carousel .carousel-track {
+                width: calc((60px + 25px) * 6);
+            }
+
+            .avatar-carousel .carousel-track {
+                width: calc((60px + 25px) * 6);
+            }
+
             /* --- Join Us Icons --- */
             .social-icons a {
-                width: 50px;
-                height: 50px;
-                font-size: 1.8rem;
+                width: 45px;
+                height: 45px;
+                font-size: 1.5rem;
             }
             
             /* --- Live Notification --- */
             #live-notification {
                 bottom: 15px;
                 right: 50%;
-                transform: translateX(50%) translateY(20px); /* Center it */
+                transform: translateX(50%) translateY(20px);
                 padding: 10px 20px;
                 font-size: 0.9rem;
             }
@@ -341,8 +370,8 @@
                 <span>Revolution in REGENERATION</span>
                 <span>and SUSTAINABILITY</span>
             </h1>
-            <h2>Innovator | Implementor | Impact Maker</h2>
-            <p>On A Mission To Create A Decentralized CoExIStic Ecoverse<br>Where <span class="highlight">People</span>, <span class="highlight">Planet</span> and <span class="highlight">Purpose</span> Thrive Together</p>
+            <h2>Innovators | Implementors | Impact-Makers</h2>
+            <p>Join Us On A Mission To Create A Decentralized CoExIStic Ecoverse<br>Where <span class="highlight">People</span>, <span class="highlight">Planet</span> and <span class="highlight">Purpose</span> Thrive Together</p>
         </div>
         <div class="hero-right">
             <canvas id="particle-canvas"></canvas>
