@@ -146,34 +146,59 @@
             display: inline-block;
         }
         
-        /* Carousel Animation Styles */
+        /* === NEW Carousel Animation Styles === */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Move left by half the total width */
+        }
+
         .logo-carousel, .avatar-carousel {
+            overflow: hidden; /* Hide the logos that scroll out of view */
+            padding: 20px 0;
             position: relative;
-            min-height: 120px; 
+            width: 100%;
+        }
+
+        .logo-carousel .carousel-track {
+            display: flex; /* Line up the logos in a row */
+            gap: 40px; /* Space between logos */
+            /* This calculation is now more precise for a smoother loop */
+            width: calc((150px + 40px) * 6); /* (logo max-width + gap) * number of logos */
+            /* Increased duration for a smoother, less rushed feel */
+            animation: scroll 25s linear infinite; /* Apply the animation */
+        }
+
+        .avatar-carousel .carousel-track {
             display: flex;
-            align-items: center;
-            justify-content: center;
+            gap: 40px;
+            width: calc(120px * 6); /* (avatar width + gap) * number of avatars */
+            animation: scroll 18s linear infinite;
         }
+
         .carousel-logo {
-            position: absolute;
             max-width: 150px;
-            max-height: 100px;
-            opacity: 0;
-            transition: opacity 0.7s ease-in-out;
-            filter: grayscale(80%) opacity(0.7);
+            height: 80px;
+            object-fit: contain;
+            transition: transform 0.3s ease; /* Transition for the hover scale */
         }
+
         .carousel-avatar {
-            position: absolute;
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            border: 4px solid #FFD700; /* Happy Gold Border */
+            border: 4px solid #FFD700;
             object-fit: cover;
-            opacity: 0;
-            transition: opacity 0.7s ease-in-out;
         }
-        .carousel-logo.active, .carousel-avatar.active { opacity: 1; }
-        .carousel-logo.active { filter: grayscale(0%) opacity(1); }
+
+        /* Optional: Add hover effects */
+        .logo-carousel:hover .carousel-track,
+        .avatar-carousel:hover .carousel-track {
+            animation-play-state: paused; /* Pause animation on hover */
+        }
+
+        .carousel-logo:hover {
+            transform: scale(1.1);
+        }
 
         /* Interactive "Join Us" Section */
         .social-icons {
@@ -255,16 +280,21 @@
         <section class="hidden">
             <h3>Partners</h3>
             <div class="logo-carousel">
-                <img src="river.jpg" alt="Polygon" class="carousel-logo">
-                <img src="vish.jpg" alt="Filecoin" class="carousel-logo">
-                <img src="frnhs.png" alt="Polkadot" class="carousel-logo">
+                <div class="carousel-track">
+                    <img src="river.jpg" alt="Polygon" class="carousel-logo">
+                    <img src="vish.jpg" alt="Filecoin" class="carousel-logo">
+                    <img src="frnhs.png" alt="Polkadot" class="carousel-logo">
+                    <img src="river.jpg" alt="Polygon" class="carousel-logo">
+                    <img src="vish.jpg" alt="Filecoin" class="carousel-logo">
+                    <img src="frnhs.png" alt="Polkadot" class="carousel-logo">
+                </div>
             </div>
         </section>
 
         <section class="hidden">
             <h3>Join Us</h3>
             <div class="social-icons">
-                <a href="" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="" target="_blank" title="Twitter"><i class="fab fa-x-twitter"></i></a>
                 <a href="https://www.instagram.com/erthaloka_dao?igsh=dWl2aHJmdGZkamg=" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="https://t.me/+UrNpC1k1sR9iZjhl" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=erthalokadao@gmail.com" target="_blank" title="Email"><i class="fas fa-at"></i></a>
@@ -276,9 +306,14 @@
         <section class="hidden">
             <h3>Community</h3>
             <div class="avatar-carousel">
-                <img src="andrew.jpg" alt="Community Member 1" class="carousel-avatar">
-                <img src="ram.jpg" alt="Community Member 2" class="carousel-avatar">
-                <img src="balaji.jpg" alt="Community Member 3" class="carousel-avatar">
+                <div class="carousel-track">
+                    <img src="andrew.jpg" alt="Community Member 1" class="carousel-avatar">
+                    <img src="ram.jpg" alt="Community Member 2" class="carousel-avatar">
+                    <img src="balaji.jpg" alt="Community Member 3" class="carousel-avatar">
+                    <img src="andrew.jpg" alt="Community Member 1" class="carousel-avatar">
+                    <img src="ram.jpg" alt="Community Member 2" class="carousel-avatar">
+                    <img src="balaji.jpg" alt="Community Member 3" class="carousel-avatar">
+                </div>
             </div>
         </section>
         
@@ -357,21 +392,6 @@
         }, { threshold: 0.1 });
         const hiddenElements = document.querySelectorAll('.hidden');
         hiddenElements.forEach((el) => observer.observe(el));
-
-        // --- 3. CAROUSEL/SLIDER ANIMATIONS ---
-        function initializeCarousel(selector, interval) {
-            const items = document.querySelectorAll(selector);
-            if (items.length === 0) return;
-            let currentIndex = 0;
-            items[0].classList.add('active');
-            setInterval(() => {
-                items[currentIndex].classList.remove('active');
-                currentIndex = (currentIndex + 1) % items.length;
-                items[currentIndex].classList.add('active');
-            }, interval);
-        }
-        initializeCarousel('.carousel-logo', 3000);
-        initializeCarousel('.carousel-avatar', 2500);
 
         // --- 4. "LIVE" NOTIFICATION ---
         const notification = document.getElementById('live-notification');
