@@ -117,7 +117,7 @@
         .main-content {
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-start;
+            justify-content: space-around;
             align-items: flex-start;
             padding: 100px 40px;
             gap: 30px;
@@ -127,7 +127,7 @@
 
         .main-content section {
             flex: 1;
-            text-align: left; 
+            text-align: center; 
             min-width: 300px;
         }
         
@@ -158,20 +158,23 @@
             overflow: hidden; 
             padding: 20px 0;
             position: relative;
-            width: 100%;
+            max-width: 220px; 
+            margin: 0 auto; 
+        }
+
+        .logo-carousel .carousel-track,
+        .avatar-carousel .carousel-track {
+            display: flex; 
+            gap: 40px;
         }
 
         .logo-carousel .carousel-track {
-            display: flex; 
-            gap: 40px;
             width: calc((80px + 40px) * 6); 
             animation: scroll 20s linear infinite;
         }
 
         .avatar-carousel .carousel-track {
-            display: flex;
-            gap: 40px;
-            width: calc(120px * 6);
+            width: calc((80px + 40px) * 6);
             animation: scroll 18s linear infinite;
         }
 
@@ -208,8 +211,9 @@
         .social-icons {
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-start; /* UPDATED: Aligns icons to the left */
+            justify-content: center;
             gap: 15px;
+            padding: 20px 0; /* UPDATED: Added padding to align vertically */
         }
         .social-icons a {
             display: flex;
@@ -312,7 +316,7 @@
 
             .main-content section {
                 min-width: 90%;
-                text-align: left;
+                text-align: center;
             }
 
             .main-content h3 {
@@ -325,8 +329,13 @@
                 width: 60px;
                 height: 60px;
             }
+            
+            .logo-carousel, .avatar-carousel {
+                max-width: 160px; 
+            }
 
-            .logo-carousel .carousel-track, .avatar-carousel .carousel-track {
+            .logo-carousel .carousel-track, 
+            .avatar-carousel .carousel-track {
                 gap: 25px;
             }
 
@@ -337,8 +346,12 @@
             .avatar-carousel .carousel-track {
                 width: calc((60px + 25px) * 6);
             }
-
+            
             /* --- Join Us Icons --- */
+            .social-icons {
+                padding: 10px 0; /* Adjusted padding for mobile */
+            }
+
             .social-icons a {
                 width: 45px;
                 height: 45px;
@@ -370,8 +383,8 @@
                 <span>Revolution in REGENERATION</span>
                 <span>and SUSTAINABILITY</span>
             </h1>
-            <h2>Innovators | Implementors | Impact-Makers</h2>
-            <p>Join Us On A Mission To Create A Decentralized CoExIStic Ecoverse<br>Where <span class="highlight">People</span>, <span class="highlight">Planet</span> and <span class="highlight">Purpose</span> Thrive Together</p>
+            <h2>Innovator | Implementor | Impact Maker</h2>
+            <p>On A Mission To Create A Decentralized CoExIStic Ecoverse<br>Where <span class="highlight">People</span>, <span class="highlight">Planet</span> and <span class="highlight">Purpose</span> Thrive Together</p>
         </div>
         <div class="hero-right">
             <canvas id="particle-canvas"></canvas>
